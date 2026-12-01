@@ -449,23 +449,42 @@ export default class ZoteroReadingList {
 					: undefined,
 				pluginID: "", //config.addonID,
 				dataProvider: (item: Zotero.Item, dataKey: string) => {
-					return item.isRegularItem()
-						? this.getItemReadStatus(item) || ""
-						: "";
+					if (item.isRegularItem()) {
+						// convert read status name to index so this column is sorted in the same order as the read statuses in the settings
+						// we prefix with :index: because we know that : can't be used in read status names
+						// whereas read statuses could just be numbers (if the user wanted) which would confuse us when converting back
+						const index = this.getItemReadStatusIndex(item);
+						if (typeof index != "undefined") {
+							return `:index:${index}`;
+						}
+						return this.getItemReadStatus(item) || "";
+					}
+					return "";
 				},
 				// if we put the icon in the dataprovider, it only gets updated when the read status changes
 				// putting the icon in the render function updates when the row is clicked or column is sorted
-				renderCell: function (
+				renderCell: (
 					index: number,
 					data: string,
 					column: { className: string },
-				) {
+				) => {
+					// if data starts with :index: - convert it to a read status
+					let readStatus: string;
+					if (data.startsWith(":index:")) {
+						const readStatusIndex = parseInt(
+							data.replaceAll(":index:", ""),
+						);
+						readStatus = this.statusNames[readStatusIndex];
+					} else {
+						readStatus = data;
+					}
+
 					const text = document.createElementNS(
 						"http://www.w3.org/1999/xhtml",
 						"span",
 					);
 					text.className = "cell-text";
-					text.innerText = formatStatusName(data);
+					text.innerText = formatStatusName(readStatus);
 
 					const cell = document.createElementNS(
 						"http://www.w3.org/1999/xhtml",
@@ -807,6 +826,15 @@ export default class ZoteroReadingList {
 	getItemReadStatus(item: Zotero.Item) {
 		const statusField = getItemExtraProperty(item, READ_STATUS_EXTRA_FIELD);
 		return statusField.length == 1 ? statusField[0] : undefined;
+	}
+
+	getItemReadStatusIndex(item: Zotero.Item) {
+		const readStatus = this.getItemReadStatus(item);
+		if (typeof readStatus != "undefined") {
+			const readStatusIndex = this.statusNames.indexOf(readStatus);
+			return readStatusIndex >= 0 ? readStatusIndex : undefined;
+		}
+		return undefined;
 	}
 
 	setItemReadStatus(
