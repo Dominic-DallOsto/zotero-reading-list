@@ -19,24 +19,27 @@ async function onStartup() {
 
 	initLocale();
 
+	// Create ztoolkit for every window
+	addon.data.ztoolkit = createZToolkit();
+	addon.data.zoteroReadingListOverlay = new ZoteroReadingList();
+
 	await onMainWindowLoad(window);
 }
 
 // eslint-disable-next-line @typescript-eslint/require-await
 async function onMainWindowLoad(win: Window): Promise<void> {
-	// Create ztoolkit for every window
-	addon.data.ztoolkit = createZToolkit();
-	addon.data.zoteroReadingListOverlay = new ZoteroReadingList();
+	addon.data.zoteroReadingListOverlay?.loadWindow(win);
 }
 
 // eslint-disable-next-line @typescript-eslint/require-await
 async function onMainWindowUnload(win: Window): Promise<void> {
-	addon.data.zoteroReadingListOverlay?.unload();
+	addon.data.zoteroReadingListOverlay?.unloadWindow(window);
 	ztoolkit.unregisterAll();
 	addon.data.dialog?.window?.close();
 }
 
 function onShutdown(): void {
+	addon.data.zoteroReadingListOverlay?.unload();
 	ztoolkit.unregisterAll();
 	addon.data.dialog?.window?.close();
 	// Remove addon object

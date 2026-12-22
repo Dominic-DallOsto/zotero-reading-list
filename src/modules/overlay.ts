@@ -72,7 +72,11 @@ enum TagSynchronisationFormat {
  * Return selected regular items
  */
 function getSelectedItems() {
-	return ZoteroPane.getSelectedItems().filter((item) => item.isRegularItem());
+	return (
+		Zotero.getActiveZoteroPane()
+			?.getSelectedItems()
+			.filter((item) => item.isRegularItem()) || []
+	);
 }
 
 export const FORBIDDEN_PREF_STRING_CHARACTERS = new Set(":;|");
@@ -257,9 +261,6 @@ export default class ZoteroReadingList {
 		this.addPreferencesMenu();
 		this.addRightClickMenuPopup();
 
-		if (getPref(ENABLE_KEYBOARD_SHORTCUTS_PREF)) {
-			this.addKeyboardShortcutListener();
-		}
 		if (getPref(LABEL_NEW_ITEMS_PREF) != LABEL_NEW_ITEMS_PREF_DISABLED) {
 			this.addNewItemLabeller();
 		}
@@ -271,11 +272,22 @@ export default class ZoteroReadingList {
 		this.removeReadStatusFromExports();
 	}
 
+	public loadWindow(win: Window) {
+		if (getPref(ENABLE_KEYBOARD_SHORTCUTS_PREF)) {
+			ztoolkit.log("adding keyboard shortcuts");
+			this.addKeyboardShortcutListener(win);
+		}
+	}
+
+	public unloadWindow(win: Window) {
+		this.removeKeyboardShortcutListener(win);
+	}
+
 	public unload() {
 		this.removeReadStatusColumn();
 		this.removePreferenceMenu();
 		this.removeRightClickMenu();
-		this.removeKeyboardShortcutListener();
+		this.removeKeyboardShortcutListenersFromAllWindows();
 		this.removeNewItemLabeller();
 		this.removeFileOpenedListener();
 		this.removePreferenceUpdateObservers();
@@ -361,9 +373,9 @@ export default class ZoteroReadingList {
 				getPrefGlobalName(ENABLE_KEYBOARD_SHORTCUTS_PREF),
 				(value: boolean) => {
 					if (value) {
-						this.addKeyboardShortcutListener();
+						this.addKeyboardShortcutListenersToAllWindows();
 					} else {
-						this.removeKeyboardShortcutListener();
+						this.removeKeyboardShortcutListenersFromAllWindows();
 					}
 				},
 				true,
@@ -416,8 +428,8 @@ export default class ZoteroReadingList {
 						prefStringToList(value);
 					this.removeRightClickMenu();
 					this.addRightClickMenuPopup();
-					this.removeKeyboardShortcutListener();
-					this.addKeyboardShortcutListener();
+					this.removeKeyboardShortcutListenersFromAllWindows();
+					this.addKeyboardShortcutListenersToAllWindows();
 					this.removeReadStatusColumn();
 					this.addReadStatusColumn();
 				},
@@ -585,15 +597,21 @@ export default class ZoteroReadingList {
 					l10nArgs: { title: "Read Status" },
 					icon: `chrome://${config.addonRef}/content/icons/favicon.png`,
 					onShowing(event, context) {
-						context.setVisible(getSelectedItems().length > 0);
+						const numSelectedItems = context.items?.length || 0;
+						context.setVisible(numSelectedItems > 0);
 					},
 					menus: [
 						{
 							// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
 							menuType: "menuitem" as any,
 							l10nID: getLocaleID("read-status-none"),
-							onCommand: (event: Event, context: any) =>
-								void this.clearSelectedItemsReadStatus(),
+							onCommand: (
+								event: Event,
+								context: _ZoteroTypes.MenuManager.LibraryMenuContext,
+							) =>
+								void this.clearItemsReadStatus(
+									context.items || [],
+								),
 						},
 					].concat(
 						this.statusNames.map((statusName: string) => {
@@ -605,8 +623,12 @@ export default class ZoteroReadingList {
 								l10nArgs: {
 									title: this.formatStatusName(statusName),
 								},
-								onCommand: (event: Event, context: any) =>
-									void this.setSelectedItemsReadStatus(
+								onCommand: (
+									event: Event,
+									context: _ZoteroTypes.MenuManager.LibraryMenuContext,
+								) =>
+									void this.setItemsReadStatus(
+										context.items || [],
 										statusName,
 									),
 							};
@@ -766,19 +788,31 @@ export default class ZoteroReadingList {
 		}
 	};
 
-	addKeyboardShortcutListener() {
+	addKeyboardShortcutListenersToAllWindows() {
+		for (const win of Zotero.getMainWindows()) {
+			this.addKeyboardShortcutListener(win);
+		}
+	}
+
+	addKeyboardShortcutListener(win: Window) {
 		// disable Zotero's column sorting (also uses Alt+Num shortcut keys) #30
-		document
+		win.document
 			.getElementById("sortSubmenuKeys")
 			?.setAttribute("disabled", "true");
 		// different approach compared to Zutilo https://github.com/wshanks/Zutilo/issues/71#issuecomment-360986808
-		document.addEventListener("keydown", this.keyboardEventHandler);
+		win.document.addEventListener("keydown", this.keyboardEventHandler);
 	}
 
-	removeKeyboardShortcutListener() {
-		document.removeEventListener("keydown", this.keyboardEventHandler);
+	removeKeyboardShortcutListenersFromAllWindows() {
+		for (const win of Zotero.getMainWindows()) {
+			this.removeKeyboardShortcutListener(win);
+		}
+	}
+
+	removeKeyboardShortcutListener(win: Window) {
+		win.document.removeEventListener("keydown", this.keyboardEventHandler);
 		// reenable Zotero's column sorting
-		document
+		win.document
 			.getElementById("sortSubmenuKeys")
 			?.setAttribute("disabled", "false");
 	}
@@ -879,12 +913,21 @@ export default class ZoteroReadingList {
 	}
 
 	clearItemReadStatus(item: Zotero.Item) {
+		if (!item.isRegularItem()) {
+			return;
+		}
 		clearItemExtraProperty(item, READ_STATUS_EXTRA_FIELD);
 		clearItemExtraProperty(item, READ_DATE_EXTRA_FIELD);
 		if (getPref(TAG_SYNCHRONISATION_PREF)) {
 			this.clearItemReadStatusTags(item);
 		}
 		void item.saveTx();
+	}
+
+	clearItemsReadStatus(items: Zotero.Item[]) {
+		for (const item of items) {
+			this.clearItemReadStatus(item);
+		}
 	}
 
 	clearSelectedItemsReadStatus() {
