@@ -23,7 +23,8 @@ You can also remove an item's read status through the right click menu or with t
 | -------------- | ------------------------------------------------------------------------------------- |
 | 6              | [v0.3.2](https://github.com/Dominic-DallOsto/zotero-reading-list/releases/tag/v0.3.2) |
 | 7.0            | [v1.5.8](https://github.com/Dominic-DallOsto/zotero-reading-list/releases/tag/v1.5.8) |
-| 7.1 - 10.0     | [Latest](https://github.com/Dominic-DallOsto/zotero-reading-list/releases/latest)     |
+| 7.1 - 10.0     | [v1.7.3](https://github.com/Dominic-DallOsto/zotero-reading-list/releases/tag/v1.7.3) |
+| 11.0           | [Latest](https://github.com/Dominic-DallOsto/zotero-reading-list/releases/latest)     |
 
 1. Download the latest release based on your Zotero version from the table above
 2. Save the .xpi file (in Firefox, Right click -> Save Link As)
@@ -48,4 +49,4 @@ Under Edit -> Settings -> Reading List you can configure the following options
 | Automatically Change Status When Opening Item's Attachment[^1] | If enabled, you can choose a custom mapping for how Read Statuses are updated when you open an item's PDF and start reading it (eg. New -> In Progress).                                                                                                              |
 | Automatically Label New Items[^1]                              | When adding new items to your Zotero library, do you want them to automatically be labelled with a particular read status?                                                                                                                                            |
 
-[^1]: Only supported in the Zotero 7 version of the extension
+[^1]: Only supported in v1.0.0+ versions of the extension
