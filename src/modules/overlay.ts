@@ -280,7 +280,8 @@ export default class ZoteroReadingList {
 	}
 
 	public unloadWindow(win: Window) {
-		this.removeKeyboardShortcutListener(win);
+		// somehow, this removes keyboard shortcuts from all windows
+		// this.removeKeyboardShortcutListener(win);
 	}
 
 	public unload() {
