@@ -479,6 +479,8 @@ export default class ZoteroReadingList {
 					index: number,
 					data: string,
 					column: { className: string },
+					isFirstColumn: boolean,
+					doc: Document,
 				) => {
 					// if data starts with :index: - convert it to a read status
 					let readStatus: string;
@@ -491,14 +493,14 @@ export default class ZoteroReadingList {
 						readStatus = data;
 					}
 
-					const text = document.createElementNS(
+					const text = doc.createElementNS(
 						"http://www.w3.org/1999/xhtml",
 						"span",
 					);
 					text.className = "cell-text";
 					text.innerText = formatStatusName(readStatus);
 
-					const cell = document.createElementNS(
+					const cell = doc.createElementNS(
 						"http://www.w3.org/1999/xhtml",
 						"span",
 					);
