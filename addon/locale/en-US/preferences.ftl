@@ -1,8 +1,6 @@
 pref-title = Zotero Reading List Settings
 pref-enable-keyboard-shortcuts =
     .label = Enable keyboard shortcuts (customizable below). Note: the default keyboard shortcuts disables Zotero's column sorting shortcuts!
-pref-label-new-items =
-    .label = Automatically label items as "New" when you add them to Zotero
 pref-tag-synchronisation = 
     .label = Automatically set a Zotero tag matching an item's read status
 pref-label-items-when-opening-file = 
@@ -20,7 +18,6 @@ pref-readstatuscolumn-header-showicon =
     .label = Show extension icon instead of "Read Status" as column header
 
 pref-statuslabeltable-title = Custom Reading Statuses
-pref-statuslabeltable-header-number = Number
 pref-statuslabeltable-header-statusicon = Status Icon
 pref-statuslabeltable-header-statusname = Status Name
 pref-statuslabeltable-header-shortcut = Keyboard Shortcut
@@ -29,8 +26,6 @@ pref-statuslabeltable-header-reorder = Reorder
 pref-statuslabeltable-button-add = Add New Status
 pref-statuslabeltable-button-save = Save
 pref-statuslabeltable-button-reset = Reset to Default
-pref-keyboard-shortcut-capture-placeholder =
-    .placeholder = Press shortcut to change
 
 pref-tag-synchronisation-title = Tag and Read Status Synchronisation
 pref-tag-synchronisation-button-tags-to-readstatus = Update Read Status to Match Tags

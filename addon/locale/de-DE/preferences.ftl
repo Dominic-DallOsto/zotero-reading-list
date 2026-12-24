@@ -1,8 +1,6 @@
 pref-title = Zotero Reading List Einstellungen
 pref-enable-keyboard-shortcuts =
     .label = Tastenkombinationen aktivieren (unten anpassbar). Hinweis: Die Standard-Tastenkombinationen deaktivieren die Tastenkombinationen zum Sortieren der Zotero-Spalten!
-pref-label-new-items =
-    .label = Einträge beim Hinzufügen zu Zotero automatisch mit „Neu“ kennzeichnen
 pref-tag-synchronisation = 
     .label = Automatisch ein Zotero-Tag entsprechend dem Lesestatus eines Eintrags festlegen
 pref-label-items-when-opening-file = 
@@ -20,7 +18,6 @@ pref-readstatuscolumn-header-showicon =
     .label = Statt „Lesestatus“ als Spaltenüberschrift das Symbol der Erweiterung anzeigen
 
 pref-statuslabeltable-title = Benutzerdefinierte Lesestatus
-pref-statuslabeltable-header-number = Nummer
 pref-statuslabeltable-header-statusicon = Statussymbol
 pref-statuslabeltable-header-statusname = Statusname
 pref-statuslabeltable-header-shortcut = Tastenkombination
@@ -29,8 +26,6 @@ pref-statuslabeltable-header-reorder = Reihenfolge ändern
 pref-statuslabeltable-button-add = Status hinzufügen
 pref-statuslabeltable-button-save = Speichern
 pref-statuslabeltable-button-reset = Zurücksetzen
-pref-keyboard-shortcut-capture-placeholder =
-    .placeholder = Zum Ändern Tastenkombination drücken
 
 pref-tag-synchronisation-title = Synchronisierung von Zotero-Tags und Lesestatus
 pref-tag-synchronisation-button-tags-to-readstatus = Lesestatus an Zotero-Tags anpassen
