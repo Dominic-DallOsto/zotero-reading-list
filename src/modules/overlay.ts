@@ -251,12 +251,6 @@ export default class ZoteroReadingList {
 			getPref(STATUS_NAME_AND_ICON_LIST_PREF)! as string,
 		);
 
-		// Use Fluent for localization
-		// As mentioned in https://groups.google.com/g/zotero-dev/c/wirqnj_EQUQ/m/ud3k0SpMAAAJ
-		// As seen in https://github.com/zotero/make-it-red/blob/5a7ee1be2f147a327220c1e5a4129d6c6169999c/src-2.0/make-it-red.js#L33
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-		window.MozXULElement.insertFTLIfNeeded("zotero-reading-list-addon.ftl");
-
 		this.addReadStatusColumn();
 		this.addPreferencesMenu();
 		this.addRightClickMenuPopup();
@@ -273,6 +267,12 @@ export default class ZoteroReadingList {
 	}
 
 	public loadWindow(win: Window) {
+		// Use Fluent for localization
+		// As mentioned in https://groups.google.com/g/zotero-dev/c/wirqnj_EQUQ/m/ud3k0SpMAAAJ
+		// As seen in https://github.com/zotero/make-it-red/blob/5a7ee1be2f147a327220c1e5a4129d6c6169999c/src-2.0/make-it-red.js#L33
+		// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+		win.MozXULElement.insertFTLIfNeeded("zotero-reading-list-addon.ftl");
+
 		if (getPref(ENABLE_KEYBOARD_SHORTCUTS_PREF)) {
 			ztoolkit.log("adding keyboard shortcuts");
 			this.addKeyboardShortcutListener(win);
