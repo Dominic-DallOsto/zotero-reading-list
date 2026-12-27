@@ -47,7 +47,7 @@ pref-label-items-when-opening-file =
 pref-openitemtable-header-statusfrom = Ausgangsstatus
 pref-openitemtable-header-statusto = Zielstatus
 pref-openitemtable-header-delete = Löschen
-pref-openitemtable-button-add = Status hinzuführen
+pref-openitemtable-button-add = Status hinzufügren
 pref-openitemtable-button-save = Speichern
 pref-openitemtable-button-reset = Zurücksetzen
 

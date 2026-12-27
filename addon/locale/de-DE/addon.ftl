@@ -21,13 +21,13 @@ read-status-none =
 
 ##  Custom Reading Statuses
 #   Shortcut Placeholder
-pref-keyboard-shortcut-capture-placeholder = Zum Festlegen Tastenkombination drücken
+pref-keyboard-shortcut-capture-placeholder = Tastenkombination drücken
 
 #   Error/ Warning Messages
 duplicate-status-names-title = Doppelte Namen für benutzerdefinierte Lesestatus
 duplicate-status-names-description = Zwei oder mehr benutzerdefinierte Lesestatus haben denselben Namen. Dies wird nicht unterstützt. Bitte stellen Sie sicher, dass alle Namen Ihrer benutzerdefinierten Lesestatus eindeutig sind.
 invalid-status-names-title = Ungültige Zeichen in benutzerdefinierten Lesestatus
-invalid-status-names-description = Benutzerdefinierte Lesestatus und Symbole dürfen keines der folgenden Zeichen enthalten: : ; or |. Bitte entfernen Sie diese Zeichen.
+invalid-status-names-description = Benutzerdefinierte Lesestatus und Symbole dürfen keines der folgenden Zeichen enthalten: : ; oder |. Bitte entfernen Sie diese Zeichen.
 duplicate-keyboard-shortcuts-title = Doppelte Tastenkombinationen
 duplicate-keyboard-shortcuts-description = Für zwei oder mehr Status wird dieselbe Tastenkombination verwendet. Dies wird nicht unterstützt. Bitte stellen Sie sicher, dass alle Tastenkombinationen eindeutig sind.
 
